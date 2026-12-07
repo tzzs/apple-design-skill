@@ -352,17 +352,27 @@ const specs = JSON.parse(read('specs.json'));
   }
 }
 
-// 9. Every `Source:` slug a reference file cites exists in the HIG sitemap.
+// 9. Every reference file cites a `Source:` line, and every `.../slug` it cites
+//    exists in the HIG sitemap. (The sitemap is the source index itself.)
 {
   const check = 'provenance';
   const sitemap = read('references/hig-sitemap.md');
   const known = new Set([...sitemap.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]));
   for (const rel of REFERENCE_FILES) {
+    if (rel === 'references/hig-sitemap.md') continue;
     const text = read(rel);
     const srcLine = text.split('\n').find((l) => l.startsWith('Source:'));
-    if (!srcLine) continue;
+    if (!srcLine) {
+      fail(check, rel, 1, 'no `Source:` line citing the official HIG page');
+      continue;
+    }
+    let cited = 0;
     for (const m of srcLine.matchAll(/`\.\.\.\/([a-z0-9-]+)`/g)) {
+      cited++;
       if (!known.has(m[1])) fail(check, rel, 1, `Source cites HIG slug "${m[1]}", which is not in references/hig-sitemap.md`);
+    }
+    if (cited === 0 && !srcLine.includes('developer.apple.com')) {
+      fail(check, rel, 1, '`Source:` line cites nothing recognisable');
     }
   }
 }

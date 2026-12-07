@@ -34,6 +34,8 @@ apple-design/
 
 内容采用渐进式披露结构：`SKILL.md` 保持简短，按主题把你导向对应的 `references/*.md` 文件；`hig-sitemap.md` 则在摘要不够用时，给出可以直接现查的官方 URL。
 
+目录树之外的 `scripts/`、`specs.json` 和 `.github/` 是保证这份内容不出错的检查，不供 Agent 阅读——运行 `npm test` 即可（Node 20+，无依赖）。
+
 ## 安装方式
 
 ### Claude Code（原生插件，推荐给 Claude Code 用户）

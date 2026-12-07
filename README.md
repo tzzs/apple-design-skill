@@ -34,6 +34,8 @@ apple-design/
 
 The content follows a progressive-disclosure structure: `SKILL.md` stays short and routes to the right `references/*.md` file for the topic at hand, and `hig-sitemap.md` gives Claude the exact URL to fetch live whenever a summary isn't enough.
 
+`scripts/`, `specs.json` and `.github/` beside that tree are the checks that keep the payload honest, not material an agent reads — run `npm test` (Node 20+, no dependencies).
+
 ## Install
 
 ### Claude Code (native plugin, recommended for Claude Code)
