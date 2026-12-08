@@ -1,5 +1,7 @@
 # Common Component Best Practices
 
+Source: `.../buttons`, `.../tab-bars`, `.../sidebars`, `.../lists-and-tables`, `.../toolbars`
+
 Covers Buttons, Tab bars, Sidebars, Lists and tables, and Toolbars — the five most frequently needed components. For other components (Alerts, Sheets, Popovers, Context menus, Segmented controls, etc.), look up the matching slug in [hig-sitemap.md](hig-sitemap.md) and read the original page — their design logic follows the same pattern used here (clear roles/hierarchy plus platform-specific differences).
 
 ## Buttons

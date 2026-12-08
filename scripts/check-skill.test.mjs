@@ -23,11 +23,18 @@ const MUTATIONS = [
     },
   },
   {
-    name: 'a spec row is mislabelled (default value under a "minimum" label)',
+    name: 'a condensed spec table is reintroduced with a mislabelled row',
     expect: 'spec-tables',
     apply: (dir) => {
       const p = join(dir, 'SKILL.md');
-      writeFileSync(p, readFileSync(p, 'utf8').replace('| Minimum text size | 11pt |', '| Minimum text size | 17pt |'));
+      const table = [
+        '',
+        '| Spec | iOS/iPadOS | macOS | tvOS | watchOS | visionOS |',
+        '|---|---|---|---|---|---|',
+        '| Minimum text size | 17pt | 10pt | 23pt | 12pt | 12pt |',
+        '',
+      ].join('\n');
+      writeFileSync(p, readFileSync(p, 'utf8') + table);
     },
   },
   {

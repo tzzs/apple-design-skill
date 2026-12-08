@@ -5,101 +5,29 @@ description: Apple Human Interface Guidelines (HIG) reference for designing or r
 
 # Apple Design (Apple Human Interface Guidelines reference skill)
 
-This skill distills Apple's official design resources (`developer.apple.com/design/`) into ready-to-use reference material, so you can give interface design and review advice for iOS / iPadOS / macOS / watchOS / visionOS / tvOS apps that is grounded in current official guidance.
+This skill distills Apple's official design resources (`developer.apple.com/design/`) into reference material, so you can give interface design and review advice for iOS / iPadOS / macOS / watchOS / visionOS / tvOS apps that is grounded in current official guidance.
 
 ## Grounded, or guessing
 
-Every specific claim you make — a point value, a contrast ratio, a component's official name, an API name — is either **grounded** or it's a guess:
-
-- **Grounded** — you read it in a `references/` file in this skill, or you just fetched the official page.
-- **Guess** — it came from training memory.
-
-State guesses as guesses, never as specs. The HIG is retuned almost every year around WWDC, and June 2025 replaced the entire materials, icon, and control-appearance system with **Liquid Glass** — so training memory of "Apple design guidelines" likely predates that change, or mixes specs across platforms. When a claim can't be grounded, say so and hand the user the official URL.
-
-Qualitative advice ("keep the primary action reachable one-handed") doesn't need this treatment. Numbers, official names, and specs do.
-
-## The overall structure of the HIG
-
-The official HIG (`developer.apple.com/design/human-interface-guidelines/`) is organized into six top-level sections, from abstract to concrete:
-
-1. **Getting started** — Design principles, plus per-platform overviews (iOS/iPadOS/macOS/tvOS/visionOS/watchOS/games)
-2. **Foundations** — Elements that run through every interface: Accessibility, App icons, Color, Materials, Typography, Layout, SF Symbols, Motion, Privacy, Dark Mode, etc.
-3. **Patterns** — Design guidance for common tasks/experiences: Onboarding, Searching, Undo and redo, Multitasking, Modality, Notifications, etc.
-4. **Components** — System components, grouped into eight subcategories: Content / Layout and organization / Menus and actions / Navigation and search / Presentation / Selection and input / Status / System experiences
-5. **Inputs** — Input methods: Gestures, Digital Crown, Apple Pencil, Eyes, Game controls, etc.
-6. **Technologies** — Integrating specific Apple technologies: Siri, Wallet, HealthKit, SharePlay, etc.
-
-The complete sitemap and every page URL live in [references/hig-sitemap.md](references/hig-sitemap.md).
+Every specific claim you make — a point value, a contrast ratio, a component's official name, an API name — is either **grounded** (you read it in a `references/` file, or you just fetched the official page) or a **guess** (training memory). The HIG is retuned almost every year around WWDC, and June 2025 replaced the materials, icon, and control-appearance system with Liquid Glass, so training memory likely predates that change or mixes specs across platforms. State guesses as guesses; when a claim can't be grounded, say so and hand the user the official URL. Qualitative advice ("keep the primary action reachable one-handed") doesn't need this treatment — numbers, official names, and specs do.
 
 ## How to use this skill
 
-Identify the **target platform(s)** first. Ergonomics, input methods, and component conventions differ substantially across platforms — read the relevant section of [references/platforms.md](references/platforms.md) before carrying an iPhone-shaped assumption over to Apple Watch or Vision Pro. Then take the branch that matches the request.
+Identify the **target platform(s)** first: ergonomics, input methods, and component conventions differ substantially, so read the relevant section of [references/platforms.md](references/platforms.md) before carrying an iPhone-shaped assumption over to Apple Watch or Vision Pro.
 
-### Branch A — designing something new
+### Designing something new
 
-1. Decide whether this is a **foundation** question or a **specific component/pattern** question:
-   - Color, typography/type size, SF Symbols, materials (especially Liquid Glass), icons, layout/safe areas, accessibility → the matching file in the reference index below
-   - How to use a specific control (buttons, tab bars, sidebars, lists, toolbars) → [references/components.md](references/components.md); for anything it doesn't cover, look up the slug in [references/hig-sitemap.md](references/hig-sitemap.md)
-   - An interaction pattern (onboarding flows, search, undo, gestures) → [references/patterns-gestures.md](references/patterns-gestures.md)
-2. Explain the **why**, not just the what. Ground advice in the design principles in [references/principles.md](references/principles.md), or in the concrete official rationale ("so the control stays comfortable to hit at Apple's 44×44pt default size," not "because Apple says so").
-3. When it's time to produce actual design files or prototypes, point to the official UI Kits, fonts, SF Symbols, and Icon Composer in [references/resources.md](references/resources.md) instead of having the user redraw standard system controls from scratch.
+Route by topic with the reference index below. Every number, component name, and API name in the answer must be grounded, and each recommendation must carry its rationale — the concrete official reason ("so the control stays comfortable to hit at Apple's default size"), not "because Apple says so"; [references/principles.md](references/principles.md) supplies the reasoning frame. When the user is ready to produce design files or prototypes, point to [references/resources.md](references/resources.md) instead of having them redraw standard system controls.
 
-**Done when** every number, component name, and API name in the answer is grounded, and each recommendation carries its rationale.
+### Reviewing an existing design
 
-### Branch B — reviewing an existing design
+Walk **all eight principles** in [references/principles.md](references/principles.md) in order, giving each an explicit verdict: conforms / violated (naming the specific element) / not applicable here. Then check the specs the review touches — hit targets, type sizes, contrast, safe areas — against [references/accessibility.md](references/accessibility.md) and [references/layout.md](references/layout.md). Done when all eight carry a verdict, including the ones that turned out fine, and every spec cited is grounded.
 
-Walk **all eight principles** in [references/principles.md](references/principles.md) in order, giving each an explicit verdict: conforms / violated (naming the specific element) / not applicable here. Then check the specs the review actually touches — hit targets, type sizes, contrast, safe areas — against [references/accessibility.md](references/accessibility.md) and [references/layout.md](references/layout.md).
+### Looking up one fact
 
-**Done when** all eight principles carry a verdict — including the ones that turned out fine, so the user can see the review was exhaustive — and every spec cited is grounded.
+Start with the reference index. When it doesn't cover the component you need, or the user needs an exact point value or API name, open the matching URL from [references/hig-sitemap.md](references/hig-sitemap.md). HIG pages are JavaScript-rendered single-page apps, so a plain WebFetch often captures only the page title; if a fetch comes back suspiciously short, switch to a browser tool (navigate → wait 1-2s → get the page text). If it still fails, give the user the URL and say the content wasn't retrieved — never fabricate it from training knowledge.
 
-### Branch C — looking up one fact
-
-Check the reference index below first; those summaries answer most questions. When a summary doesn't mention the component you need, or the user needs an exact point value or API name, open the matching URL from [references/hig-sitemap.md](references/hig-sitemap.md).
-
-**Fetching HIG pages**: they are JavaScript-rendered single-page apps, so a plain WebFetch often captures only the page title, not the body. If a fetch comes back suspiciously short, switch to a browser tool (navigate → wait 1-2s → get_page_text). If it still fails, give the user the URL and tell them the content wasn't retrieved.
-
-## The eight design principles (quick reference)
-
-Full explanations live in [references/principles.md](references/principles.md); here's the one-line version, useful for quickly figuring out which direction a design tradeoff should lean:
-
-- **Purpose** — Get clear on what actually matters to people before deciding how to build it
-- **Agency** — Stay out of the user's way, let them explore freely, and keep the cost of mistakes low (undo, recover)
-- **Responsibility** — Be accountable for people's data and trust; be transparent about permissions and data use
-- **Familiarity** — Borrow concepts people already know and stay visually/interactionally consistent, to lower the learning curve
-- **Flexibility** — Accessibility is a starting point, not a patch; adapt to different devices, input methods, and contexts
-- **Simplicity** — Keep only what's necessary and build a clear hierarchy — simplicity isn't the same as minimalism
-- **Craft** — Every detail reflects how much you care; keep refining instead of treating shipping as the finish line
-- **Delight** — Know what emotion you're trying to evoke, but never let delight upstage the task at hand
-
-## Platform quick reference (details in references/platforms.md)
-
-| Platform | One-line positioning | Primary navigation | Key input methods |
-|---|---|---|---|
-| iOS | On-the-go, single-handed, fragmented usage | Floating tab bar (Liquid Glass) | Multi-touch, voice |
-| iPadOS | Large-screen productivity and creation, multitasking | Tab bar ↔ sidebar, adaptive | Touch, external keyboard/trackpad, Apple Pencil |
-| macOS | Long focused work sessions, multiple windows | Menu bar + sidebar | Keyboard, pointing devices |
-| watchOS | Glance-and-go, sub-minute interactions on the wrist | Digital Crown navigation | Digital Crown, Action button, simple gestures |
-| visionOS | Spatial computing, windows floating in real space | Floating tab bar / sidebar | Eyes + indirect/direct gestures |
-
-tvOS isn't summarized in [references/platforms.md](references/platforms.md) — for tvOS questions, fetch `designing-for-tvos` via [references/hig-sitemap.md](references/hig-sitemap.md). (tvOS specs *are* covered in the accessibility, typography, and layout reference files.)
-
-## Liquid Glass in one paragraph
-
-Introduced in 2025, this new material is meant for the **control and navigation layer** (tab bars, sidebars, toolbars) — not the content layer. Standard system components pick it up automatically; custom components should use it sparingly. It comes in two variants: **regular** (preserves legibility, use for most cases) and **clear** (emphasizes visibility of a rich media background underneath). By default it has no inherent color and tints itself from what's behind it — apply color sparingly, and prefer tinting the background rather than the symbols/text on top of it. Full rules in [references/materials-color.md](references/materials-color.md).
-
-## Accessibility specs (condensed; [references/accessibility.md](references/accessibility.md) is authoritative)
-
-| Spec | iOS/iPadOS | macOS | tvOS | watchOS | visionOS |
-|---|---|---|---|---|---|
-| Default text size | 17pt | 13pt | 29pt | 16pt | 17pt |
-| Minimum text size | 11pt | 10pt | 23pt | 12pt | 12pt |
-| Default control size | 44×44pt | 28×28pt | 66×66pt | 44×44pt | 60×60pt |
-| Minimum control size | 28×28pt | 20×20pt | 56×56pt | 28×28pt | 28×28pt |
-| Text contrast (≤17pt) | 4.5:1 (WCAG AA) | same | same | same | same |
-
-**Default is the design target; minimum is the floor.** Quote 44×44pt (iOS/iPadOS/watchOS) and 60×60pt (visionOS) as what a control should be — the [Buttons guidance](references/components.md) states those as a floor for buttons specifically. The much smaller "minimum control size" row is an absolute lower bound from the accessibility page; don't hand it to a user as a design target.
-
-Full accessibility guidance (vision, hearing, mobility, speech, cognitive) lives in [references/accessibility.md](references/accessibility.md).
+tvOS has no platform summary in this skill; use the `designing-for-tvos` URL in [references/hig-sitemap.md](references/hig-sitemap.md). Its specs are in the accessibility, typography, and layout reference files.
 
 ## Reference file index
 
@@ -110,7 +38,7 @@ Full accessibility guidance (vision, hearing, mobility, speech, cognitive) lives
 | [references/materials-color.md](references/materials-color.md) | The full rules for Materials, Liquid Glass, and the Color system |
 | [references/typography-symbols.md](references/typography-symbols.md) | Font families, Dynamic Type, and SF Symbols rendering modes/weights/animations |
 | [references/layout.md](references/layout.md) | Visual hierarchy, size classes, safe areas, adaptability |
-| [references/accessibility.md](references/accessibility.md) | **Authoritative specs table** plus guidance across the five accessibility dimensions |
+| [references/accessibility.md](references/accessibility.md) | **Authoritative specs table** (type sizes, control sizes, contrast) plus guidance across the five accessibility dimensions |
 | [references/components.md](references/components.md) | Best practices for Buttons, Tab bars, Sidebars, Lists/Tables, Toolbars |
 | [references/app-icons.md](references/app-icons.md) | Layered icon design, the Icon Composer workflow, Liquid Glass icon appearances |
 | [references/patterns-gestures.md](references/patterns-gestures.md) | Gesture design principles, standard per-platform gestures, common interaction patterns |
